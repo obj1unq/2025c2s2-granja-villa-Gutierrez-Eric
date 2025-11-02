@@ -26,11 +26,11 @@ object personaje {
 	// SIEMBRA CULTIVOS
 
 	method siembraDe(cultivo){
-		self.asertarSiembraCultivo() 
+		self.validarSiembraCultivo() 
 		cultivo.siembra(self)
 	}
 
-	method asertarSiembraCultivo(){
+	method validarSiembraCultivo(){
 		if(self.hayAlgoEnElLugarAPlantar()){
 			self.error ("No puede sembrar en este lugar ya esta ocupado")
 		}
@@ -46,13 +46,13 @@ object personaje {
 	// RIEGO CULTIVOS
 
 	method riegoDeCultivo(){
-		self.asertarRiegoCultivo()
+		self.validarRiegoCultivo()
 		const cultivoARegar = cultivos.cultivoEnPosicionDe(self)
 		cultivoARegar.cultivoAlRegar()
 
 	}
 
-	method asertarRiegoCultivo(){
+	method validarRiegoCultivo(){
 		if(not(cultivos.hayAlgunCultivoEnPosicion(self.position()))){
 			self.error ("No tengo nada para regar")
 		}
@@ -61,7 +61,7 @@ object personaje {
 	// COSECHAR CULTIVOS
 
 	method cosecharCultivo(){
-		self.asertarCosecha()
+		self.validarCosecha()
 		const cultivoACosechar = cultivos.cultivoEnPosicionDe(self)
 		cultivoACosechar.esCosechadoPor(self)
 	}
@@ -70,7 +70,7 @@ object personaje {
 		cultivosCosechados.add(cultivo)
 	}
 	
-	method asertarCosecha(){
+	method validarCosecha(){
 		if(not(cultivos.hayAlgunCultivoEnPosicion(self.position()))){
 			self.error ("No hay cultivo para cosechar")
 		}
@@ -120,11 +120,11 @@ object personaje {
 	// BONUS ASPERSORES
 
 	method colocarAspersor(aspersor){
-		self.asertarColocacionDeAspersor()
+		self.validarColocacionDeAspersor()
 		aspersor.colocarEnPosicion(self.position())
 	}
 
-	method asertarColocacionDeAspersor(){
+	method validarColocacionDeAspersor(){
 		if(mercados.hayAlgunMercadoEnPosicion(position) || cultivos.hayAlgunCultivoEnPosicion(position)){
 			self.error("Hay algo en el lugar a colocar aspersor")
 		}

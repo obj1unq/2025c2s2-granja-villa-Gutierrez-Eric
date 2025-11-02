@@ -12,7 +12,7 @@ class Maiz {
 		cultivos.agregarCultivo(self)
 	}
 
-	method hayAlgunCultivoEnPosicionDe(personaje){
+	method existeUnCultivoEnPosicionDe(personaje){
 		return position == personaje.position()
 	}
 
@@ -22,8 +22,8 @@ class Maiz {
 
 	method cultivoAlRegar (){
 		if(estado.esRegable()){
-			image = "corn_adult.png"
 			estado = adulta
+			image = estado.image()
 		}
 	}
 
@@ -70,13 +70,9 @@ object adulta {
 
 class Trigo{
 	var property position 
-	var property etapa = 0
-
-	method image(){
-		return "wheat_" + etapa + ".png"
-	}
+	var property etapa = etapa0
+	var property image = etapa.image()
 	
-
 	method siembra(personaje){
 		position = personaje.position()
 		game.addVisual(self)
@@ -88,15 +84,12 @@ class Trigo{
 	}
 
 	method cultivoAlRegar(){
-		if(etapa < 3){
-			etapa = etapa +1
-		} else {
-			etapa = 0
-		}
+		etapa = etapa.siguienteEtapa()
+		image = etapa.image()
 	}
 
 	method esCosechadoPor(personaje){
-		if(etapa >= 2){
+		if(etapa.puedeSerCosechado()){
 			personaje.agregarACosechado(self)
 			game.removeVisual(self)
 			cultivos.removerCultivoEnPosicion(self)
@@ -104,7 +97,89 @@ class Trigo{
 	}
 
 	method precioDeVenta(){
-			return (etapa - 1)*100
+			return etapa.precio()
+	}
+
+	method existeUnCultivoEnPosicionDe(personaje){
+		return position == personaje.position()
+	}
+
+}
+
+object etapa0 {
+
+	method image(){
+		return "wheat_0.png"
+	}
+
+	method siguienteEtapa(){
+		return etapa1
+	}
+
+	method puedeSerCosechado(){
+		return false
+	}
+
+	method precio(){
+		return 0
+	}
+}
+
+object etapa1 {
+
+	method image(){
+		return "wheat_1.png"
+	}
+
+	method siguienteEtapa(){
+		return etapa2
+	}
+
+	method puedeSerCosechado(){
+		return false
+	}
+
+	method precio(){
+		return 0
+	}
+}
+
+object etapa2 {
+
+	method image(){
+		return "wheat_2.png"
+	}
+
+	method siguienteEtapa(){
+		return etapa3
+	}
+
+	method puedeSerCosechado(){
+		return true
+	}
+
+	method precio(){
+		return 100
+	}
+}
+
+
+object etapa3 {
+
+	method image(){
+		return "wheat_3.png"
+	}
+
+	method siguienteEtapa(){
+		return etapa0
+	}
+
+	method puedeSerCosechado(){
+		return true
+	}
+
+	method precio(){
+		return 200
 	}
 }
 
@@ -149,6 +224,10 @@ class Tomaco{
 
 	method precioDeVenta(){
 		return 80
+	}
+
+	method existeUnCultivoEnPosicionDe(personaje){
+		return position == personaje.position()
 	}
 
 }
